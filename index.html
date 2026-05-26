@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotpon Programming Language — Официальный сайт</title>
+    <style>
+        /* Общие стили и переменные */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #ff4500;
+            --accent-hover: #ff6347;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --code-bg: #0b0f19;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Шапка сайта (Header) */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #334155;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Главный блок (Hero Section) */
+        .hero {
+            padding: 10rem 2rem 6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--accent-color);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 1px solid #475569;
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: #334155;
+            transform: translateY(-2px);
+        }
+
+        /* Секция преимуществ (Features) */
+        .features {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.25rem;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+        }
+
+        /* Секция с примером кода (Code Section) */
+        .code-showcase {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .code-box {
+            background-color: var(--code-bg);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 1.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            text-align: left;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .code-box pre {
+            color: #a7f3d0;
+        }
+
+        .code-comment { color: #64748b; }
+        .code-keyword { color: #f43f5e; font-weight: bold; }
+        .code-string { color: #38bdf8; }
+
+        /* Подвал сайта (Footer) */
+        footer {
+            border-top: 1px solid #334155;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 4rem;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .cta-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <nav class="nav-container">
+            <a href="#" class="logo">🔥 <span>Hotpon</span></a>
+            <ul class="nav-menu">
+                <li><a href="#features">Преимущества</a></li>
+                <li><a href="#code">Пример кода</a></li>
+                <li><a href="#docs">Документация</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero">
+        <h1>Язык программирования <span>Hotpon</span></h1>
+        <p>Быстрый, безопасный и невероятно лаконичный язык нового поколения. Создан для легкой разработки высоконагруженных систем и интерактивных приложений.</p>
+        <div class="cta-buttons">
+            <a href="#code" class="btn btn-primary">Попробовать онлайн</a>
+            <a href="#docs" class="btn btn-secondary">Скачать компилятор</a>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section id="features" class="features">
+        <h2 class="section-title">Почему именно Hotpon?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Высокая скорость</h3>
+                <p>Компилируется напрямую в машинный код. Минимальное потребление памяти и мгновенный запуск программ.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Безопасность памяти</h3>
+                <p>Уникальная система контроля ссылок предотвращает утечки памяти и критические ошибки без использования тяжелого Garbage Collector.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>Простой синтаксис</h3>
+                <p>Никакого лишнего кода. Пишите меньше, создавайте больше — понятная структура и строгая типизация.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Пример кода -->
+    <section id="code" class="code-showcase">
+        <h2 class="section-title">Посмотрите, как это выглядит</h2>
+        <div class="code-box">
+            <pre>
+<span class="code-comment">// Пример простой программы на Hotpon</span>
+<span class="code-keyword">import</span> core.io;
+
+<span class="code-keyword">fn</span> main() {
+    <span class="code-keyword">let</span> message = <span class="code-string">"Привет, мир! Добро пожаловать в Hotpon!"</span>;
+    io.println(message);
+    
+    <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-string">1..5</span> {
+        io.println(<span class="code-string">"Итерация цикла: "</span> + i);
+    }
+}</pre>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <p>&copy; 2026 Hotpon Language. Разработано с любовью для программистов.</p>
+    </footer>
+
+</body>
+  </html>
